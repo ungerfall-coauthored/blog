@@ -33,33 +33,115 @@ candidates, then multiplies their IDs. Ties use first appearance; products
 use checked `Int64` arithmetic.
 
 <details markdown="1">
-<summary>Show best-AI pseudocode</summary>
+<summary>Show best-AI C#</summary>
 
-Simplified pseudocode; tuple keys sort by frequency, then first appearance.
-The production C# uses three fixed candidate fields.
+Extracted from the benchmarked solver, omitting unrelated variants. Compile
+with .NET 10 / C# 14 and checked arithmetic. Call `DictionaryTopThree(input,
+leastCommon: false)` for Part 1; use `true` for Part 2.
 
-```text
-function solve(text, part):
-    counts = empty map
-    for line in lines(text):
-        id = parse_nonnegative_int32(line)
-        if id not in counts:
-            counts[id] = {count: 0, firstSeen: size(counts)}
-        counts[id].count += 1
+```csharp
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Runtime.InteropServices;
 
-    best = empty list
-    for id, entry in counts:
-        key = (-entry.count, entry.firstSeen) if part == 1
-              else (entry.count, entry.firstSeen)
-        position = 0
-        while position < size(best) and best[position].key < key:
-            position += 1
-        best.insert(position, {id, key})
-        if size(best) > 3:
-            best.remove_last()
+namespace Day01;
 
-    require size(best) == 3
-    return checked_product64(best[0].id, best[1].id, best[2].id)
+public static class FrequencySolver
+{
+    public static long DictionaryTopThree(string input, bool leastCommon)
+    {
+        Dictionary<int, Frequency> counts = Count(input);
+        TopThree top = new(leastCommon);
+        foreach (var pair in counts)
+        {
+            top.Add(new Candidate(pair.Key, pair.Value.Count, pair.Value.Order));
+        }
+
+        return top.Product;
+    }
+
+    private static Dictionary<int, Frequency> Count(string input)
+    {
+        Dictionary<int, Frequency> counts = [];
+        foreach (ReadOnlySpan<char> line in input.AsSpan().Trim().EnumerateLines())
+        {
+            int id = ParseId(line);
+            ref Frequency frequency = ref CollectionsMarshal.GetValueRefOrAddDefault(counts, id, out bool exists);
+            if (!exists)
+            {
+                frequency.Order = counts.Count - 1;
+            }
+
+            frequency.Count++;
+        }
+
+        RequireThree(counts.Count);
+        return counts;
+    }
+
+    private static int ParseId(ReadOnlySpan<char> line)
+    {
+        if (!int.TryParse(line.Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out int id))
+        {
+            throw new FormatException("Each nonempty input line must contain one nonnegative Int32 ID.");
+        }
+
+        return id;
+    }
+
+    private static void RequireThree(int distinct)
+    {
+        if (distinct < 3)
+        {
+            throw new FormatException("At least three distinct IDs are required.");
+        }
+    }
+
+    private struct Frequency
+    {
+        public int Count;
+        public int Order;
+    }
+
+    private readonly record struct Candidate(int Id, int Count, int Order);
+
+    private struct TopThree(bool leastCommon)
+    {
+        private Candidate first;
+        private Candidate second;
+        private Candidate third;
+        private int size;
+
+        public readonly long Product => checked((long)first.Id * second.Id * third.Id);
+
+        public void Add(Candidate value)
+        {
+            if (size == 0 || Better(value, first))
+            {
+                third = second;
+                second = first;
+                first = value;
+            }
+            else if (size == 1 || Better(value, second))
+            {
+                third = second;
+                second = value;
+            }
+            else if (size == 2 || Better(value, third))
+            {
+                third = value;
+            }
+
+            size = Math.Min(3, size + 1);
+        }
+
+        private readonly bool Better(Candidate value, Candidate other) =>
+            value.Count == other.Count
+                ? value.Order < other.Order
+                : leastCommon ? value.Count < other.Count : value.Count > other.Count;
+    }
+}
 ```
 
 </details>
