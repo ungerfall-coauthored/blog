@@ -32,10 +32,13 @@ Use exactly three main sections:
 3. **AI Solution**: use this exact heading. Keep it AI-only and short:
    one algorithm paragraph, one compact AI-only benchmark table, one short
    takeaway/caveat, and reviewed AI source/report links. Put readable best-AI
-   pseudocode or C# in a **closed-by-default `<details>`/`<summary>` expander**.
-   Use `markdown="1"` for Jekyll code-fence rendering. Include counting,
-   selection, both ranking directions, ties, and result calculation; label
-   simplified pseudocode rather than imply it was benchmarked.
+   compilable C#, not pseudocode, in a **closed-by-default
+   `<details>`/`<summary>` expander**. Use `markdown="1"` and a `csharp` fence
+   for Jekyll rendering. Reuse the frozen AI implementation with necessary
+   imports/helpers; include counting, selection, both ranking directions,
+   ties, and result calculation. Compile and verify code extracted from the
+   post on representative examples and supplied input before publishing.
+   Do not attribute original measurements to a rewritten illustration.
    No human implementation, timings, comparisons, score, or human-comparison
    links belong in this section. Move full statistics, environment details,
    reproduction commands, and validation history to the linked report.

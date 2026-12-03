@@ -36,7 +36,9 @@ details = ai.css("details")
 raise "Expected one closed code expander" unless details.length == 1 && details.first.attribute("open").nil?
 raise "Missing expander label" if details.first.at_css("summary").nil? || details.first.at_css("summary").text.strip.empty?
 code = ai.css("pre code")
-raise "Code must render inside the expander" unless code.length == 1 && code.first.ancestors("details").any? && code.first.text.include?("checked_product64")
+raise "Code must render inside the expander" unless code.length == 1 && code.first.ancestors("details").any?
+raise "Expected highlighted C#" unless details.first.css(".language-csharp pre code").length == 1
+raise "Missing C# implementation" unless code.first.text.include?("public static long DictionaryTopThree(string input, bool leastCommon)") && code.first.text.include?("checked((long)first.Id * second.Id * third.Id)")
 RUBY
 if grep -Eq '136963232|482478000|--expect|id="your-solution"|The human implementation was not benchmarked' _site/2026/12/03/advent-of-code-2026-day-01.html; then
   echo "The Day 1 article contains personal answers or obsolete solution/review text." >&2
