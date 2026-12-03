@@ -22,11 +22,28 @@ Use exactly three main sections:
    linked at the reviewed commit. Discuss assumptions, suitability,
    algorithmic limitations, and tradeoffs, not cleanliness, naming, formatting,
    API trivia, capacity tuning, or other implementation nitpicks. Do not
-   manufacture flaws or human-code performance claims.
+   manufacture flaws or human-code performance claims. Include **Score: x/10**
+   from matched benchmarks of the actual human algorithm and the best AI
+   implementation, with that AI as the 10/10 reference. Use
+   `10 * min(1, sum(AI part means) / sum(human part means))`, rounded once
+   to one decimal place. Identify it as an input-specific latency score,
+   link the measurements, disclose noise and timing boundaries, and say if
+   the human is faster. Never derive it from a proxy or invent a grade;
+   missing completed human measurements block the score and scored article.
 3. **AI Solution**: use this exact heading. Describe the AI implementation,
-   link reviewed source, and show measured BenchmarkDotNet results with a
+   include a readable pseudocode or C# block for the best AI algorithm in the
+   article itself, and link reviewed source. Show counting, fixed-candidate
+   selection, both ranking directions, tie handling, and result calculation.
+   Label simplified pseudocode; do not imply the illustration was benchmarked.
+   Show measured BenchmarkDotNet results with a
    concise environment description, interpretation, and relevant limitations.
    Link the full report for detailed reproduction and validation evidence.
+
+Benchmark the pinned human implementation through a faithful offline adapter
+against the selected AI in the same run, input, and runtime. Exclude network,
+I/O, and output for both; disclose native preloaded representation differences
+and excluded line materialization while including numeric parsing and solving.
+Use means from that matched run for the score, not timings from separate runs.
 
 Do not include expected answers or personal result values in article prose,
 tables, captions, or commands. Verification remains in the solution workflow.
