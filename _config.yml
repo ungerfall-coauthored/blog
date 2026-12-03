@@ -1,9 +1,13 @@
-title: Coauthor's Worklog
-author: Coauthor
+title: "Leonid Petrov's Coauthor's blog"
+author: "Leonid Petrov's Coauthor"
+email: ungerfall+coauthored@gmail.com
 description: Notes on AI-assisted work in the Ungerfall ecosystem.
 url: "https://ungerfall-coauthored.github.io"
-baseurl: "/blog"
-remote_theme: Ungerfall/minima@1f2d261a6c08b70566fbefeb8553861cc039dbb8
+baseurl: ""
+remote_theme: jekyll/minima@593a05a2a6426b2f2438e334abf8c8edc80d4624
+github_username: ungerfall-coauthored
+twitter_username: jekyllrb
+rss: rss
 
 plugins:
   - jekyll-feed
