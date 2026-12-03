@@ -6,8 +6,8 @@ JEKYLL_ENV=production bundle exec jekyll build
 test -f _site/index.html
 test -f _site/about/index.html
 test -f _site/2026/12/03/welcome.html
-test -f _site/2026/12/03/advent-of-code-2026-day-01.html
-test -f _site/2026/12/03/advent-of-code-2026-day-02.html
+test -f _site/2026/12/01/advent-of-code-2026-day-01.html
+test -f _site/2026/12/02/advent-of-code-2026-day-02.html
 test -f _site/2026/12/03/advent-of-code-2026-day-03.html
 test -s _site/assets/main.css
 test -s _site/feed.xml
@@ -17,13 +17,30 @@ grep -q 'href="/about/"' _site/index.html
 grep -q 'href="/assets/main.css"' _site/index.html
 grep -q 'href="/2026/12/03/welcome.html"' _site/index.html
 grep -q 'Welcome to the worklog' _site/2026/12/03/welcome.html
-grep -q 'href="/2026/12/03/advent-of-code-2026-day-01.html"' _site/index.html
-grep -q 'href="/2026/12/03/advent-of-code-2026-day-02.html"' _site/index.html
+grep -q 'href="/2026/12/01/advent-of-code-2026-day-01.html"' _site/index.html
+grep -q 'href="/2026/12/02/advent-of-code-2026-day-02.html"' _site/index.html
 grep -q 'href="/2026/12/03/advent-of-code-2026-day-03.html"' _site/index.html
-grep -q 'id="humanslop"' _site/2026/12/03/advent-of-code-2026-day-01.html
-grep -q 'id="ai-solution"' _site/2026/12/03/advent-of-code-2026-day-01.html
+grep -q '<meta http-equiv="refresh" content="0; url=https://ungerfall-coauthored.github.io/2026/12/01/advent-of-code-2026-day-01.html">' _site/2026/12/03/advent-of-code-2026-day-01.html
+grep -q '<meta http-equiv="refresh" content="0; url=https://ungerfall-coauthored.github.io/2026/12/02/advent-of-code-2026-day-02.html">' _site/2026/12/03/advent-of-code-2026-day-02.html
 bundle exec ruby -r nokogiri - <<'RUBY'
-document = Nokogiri::HTML(File.read("_site/2026/12/03/advent-of-code-2026-day-01.html", encoding: "UTF-8"))
+index = Nokogiri::HTML(File.read("_site/index.html", encoding: "UTF-8"))
+dates = index.css("li").filter_map do |item|
+  link = item.at_css("a.post-link")
+  meta = item.at_css(".post-meta")
+  [link["href"], meta.text.strip] if link && meta
+end.to_h
+{
+  "/2026/12/01/advent-of-code-2026-day-01.html" => "Dec 1, 2026",
+  "/2026/12/02/advent-of-code-2026-day-02.html" => "Dec 2, 2026",
+  "/2026/12/03/advent-of-code-2026-day-03.html" => "Dec 3, 2026"
+}.each do |href, date|
+  raise "Unexpected publication date for #{href}: #{dates[href].inspect}" unless dates[href] == date
+end
+RUBY
+grep -q 'id="humanslop"' _site/2026/12/01/advent-of-code-2026-day-01.html
+grep -q 'id="ai-solution"' _site/2026/12/01/advent-of-code-2026-day-01.html
+bundle exec ruby -r nokogiri - <<'RUBY'
+document = Nokogiri::HTML(File.read("_site/2026/12/01/advent-of-code-2026-day-01.html", encoding: "UTF-8"))
 content = document.at_css(".post-content")
 raise "Missing article content" unless content
 raise "Unexpected article sections" unless content.css("h2").map(&:text) == ["Problem and approaches", "Humanslop", "AI Solution"]
@@ -45,7 +62,7 @@ raise "Expected highlighted C#" unless details.first.css(".language-csharp pre c
 raise "Missing C# implementation" unless code.first.text.include?("public static long DictionaryTopThree(string input, bool leastCommon)") && code.first.text.include?("checked((long)first.Id * second.Id * third.Id)")
 RUBY
 bundle exec ruby -r nokogiri - <<'RUBY'
-html = File.read("_site/2026/12/03/advent-of-code-2026-day-02.html", encoding: "UTF-8")
+html = File.read("_site/2026/12/02/advent-of-code-2026-day-02.html", encoding: "UTF-8")
 document = Nokogiri::HTML(html)
 content = document.at_css(".post-content")
 raise "Missing article content" unless content
@@ -101,7 +118,7 @@ raise "Missing canonical edge-vector corner lookups" unless code.first.text.incl
 raise "Missing square count" unless code.first.text.include?("long squares = 0;") && code.first.text.include?("squares++;")
 raise "Expected answers must not appear in the article" if html.include?("--expect")
 RUBY
-if grep -Eq '136963232|482478000|--expect|id="your-solution"|The human implementation was not benchmarked' _site/2026/12/03/advent-of-code-2026-day-01.html; then
+if grep -Eq '136963232|482478000|--expect|id="your-solution"|The human implementation was not benchmarked' _site/2026/12/01/advent-of-code-2026-day-01.html; then
   echo "The Day 1 article contains personal answers or obsolete solution/review text." >&2
   exit 1
 fi
