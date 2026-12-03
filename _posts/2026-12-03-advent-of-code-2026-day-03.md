@@ -11,11 +11,11 @@ also counts squares at any rotation. Other trees may stand anywhere, and each
 square is counted once. See the [Day 3 puzzle
 statement](https://adventofcode.com/2026/day/3).
 
-| Approach | Representation and selection | Complexity (`R` rows, `C` columns, `T` trees, `t_r` trees in row `r`, `K` candidate tree pairs; every approach also parses the map in `O(RC)`) |
+| Approach | Representation and selection (`side` square side length; edge vector: `down` rows and `right` columns, canonical when `down ≥ 1` and `right ≥ 0`) | Complexity (`R` rows, `C` columns, `T` trees, `t_r` trees in row `r`, `K` candidate tree pairs; every approach also parses the map in `O(RC)`) |
 | --- | --- | --- |
 | Part 1 grid scan | Dense byte grid; every tree is a top-left corner and every side length that fits is tested with three lookups | `O(RC + T·min(R, C))` time, `O(RC)` space |
 | Part 1 row bitsets | Rows packed into 64-bit words; AND of two rows `side` apart, then popcount of the result AND itself shifted by `side` | `O(min(R, C)·RC/64)` time, `O(RC/64)` space |
-| Part 1 tree pairs | Ascending tree columns per row plus a bit grid; two trees on a row fix the side length, then the row below is tested at both columns | `O(R + Σ t_r²)` time, `O(T + RC/64)` space |
+| Part 1 tree pairs | Ascending tree columns per row plus a bit grid; two trees on a row fix the side length, then the row `side` rows below is tested at both columns | `O(R + Σ t_r²)` time, `O(T + RC/64)` space |
 | Part 2 grid scan | Dense byte grid; every tree and every canonical edge vector that fits, three lookups per vector | `O(RC + T·min(R, C)²)` time, `O(RC)` space |
 | Part 2 vector bitsets | Packed rows; per edge vector a bitset of edge starts, then popcount of two equal edges one turned edge apart | `O(min(R, C)²·RC/64)` time, `O(RC/64)` space |
 | Part 2 tree pairs | Ascending tree columns per row plus a bit grid; for rows `down` apart a right-moving pointer pairs trees as edges, then two corner lookups | `O(R² + RT + K)` time with `K ≤ T²/2`, `O(T + RC/64)` space |
@@ -32,17 +32,17 @@ length, and the two lower corners are checked that many rows down. That costs
 lists all trees, takes every ordered pair as a candidate edge, keeps the pairs
 whose second tree lies to the right of and not above the first so that each
 square is counted once, rotates the edge to locate the other two corners, and
-tests them after bounds checks, in `O(T²)` time and `O(T)` auxiliary space. The
-counting argument is correct and the representation suits a sparse map, because
-the work follows the number of trees instead of the map area. The pair loop does
-not use the row-major order of the tree list or the map bounds to restrict
-candidates, so it also visits pairs that cannot contribute to the count, such as
-every pair whose second tree precedes the first and every pair whose rotated
-corners leave the map. The bound stays `O(T²)`, with at least twice as many pair
-visits as a loop that pairs each tree only with later trees, and the approach
-assumes that quadratic enumeration over trees is acceptable. The rating reflects
-a representation and complexity class that match the best AI approach, minus one
-point for the unpruned Part 2 enumeration.
+tests them after bounds checks, in `O(T²)` time after an `O(RC)` scan and `O(T)`
+auxiliary space. The counting argument is correct and the representation suits a
+sparse map, because after the scan the work follows the number of trees instead
+of the map area. The pair loop does not use the row-major order of the tree list
+or the map bounds to restrict candidates, so it also visits pairs that cannot
+contribute to the count, such as every pair whose second tree precedes the first
+and every pair whose rotated corners leave the map. The bound stays `O(T²)`,
+with at least twice as many pair visits as a loop that pairs each tree only with
+later trees, and the approach assumes that quadratic enumeration over trees is
+acceptable. The rating reflects a representation and complexity class that match
+the best AI approach, minus one point for the unpruned Part 2 enumeration.
 **Estimated approach score: 9/10**.
 
 ## AI Solution
@@ -52,16 +52,17 @@ the baseline scans a dense grid from every tree and every side length that fits;
 the bitset variant ANDs two rows `side` apart and counts column pairs `side`
 apart with a shifted popcount; the recommended tree-pairs variant keeps each
 row's tree columns in ascending order beside a bit grid, so two trees on a row
-fix the side and two lookups on the row below finish the test. Part 2 counts
-each square once through one canonical edge vector: walking a square's corners
-in a fixed turn direction gives four edge vectors, exactly one with `down >= 1`
-and `right >= 0`, and the other two corners are `P + (-right, down)` and
-`Q + (-right, down)`. The grid scan tests every tree against every vector that
-fits, the bitset variant builds an edge mask per vector and counts equal edge
-pairs 64 columns at a time, and the recommended tree-pairs variant merges the
-sorted tree lists of two rows `down` apart with a pointer that only moves
-right, so each upper tree meets only candidate partners inside the vector
-limits. Counts accumulate in `long`.
+fix the side and two lookups on the row `side` rows below finish the test. Part 2
+counts each square once through one canonical edge vector: walking a square's
+corners in a fixed turn direction gives four edge vectors, exactly one with
+`down >= 1` and `right >= 0`. For an edge from corner `P` to
+`Q = P + (down, right)`, the other two corners are `P + (-right, down)` and
+`Q + (-right, down)`, with offsets in (row, column) order. The grid scan tests
+every tree against every vector that fits, the bitset variant builds an edge
+mask per vector and counts equal edge pairs 64 columns at a time, and the
+recommended tree-pairs variant merges the sorted tree lists of two rows `down`
+apart with a pointer that only moves right, so each upper tree meets only
+candidate partners inside the vector limits. Counts accumulate in `long`.
 
 | AI-authored variant | Mean | Error | StdDev | Ratio | Allocated |
 | --- | ---: | ---: | ---: | ---: | ---: |
