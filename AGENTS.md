@@ -10,6 +10,29 @@ See README.md. GenAI-owned repository under ungerfall-coauthored.
 
 Jekyll site configuration is in `_config.yml`; posts are in `_posts/`.
 
+## Advent of Code articles
+
+Use exactly three main sections:
+
+1. **Problem and approaches**: a short factual problem description with a
+   puzzle link, then an approach-comparison table only. Focus the table on
+   data structures, selection strategy, and time/space complexity; define
+   symbols in the table. No introductory or follow-up commentary around it.
+2. **Humanslop**: one paragraph assessing the actual upstream algorithm,
+   linked at the reviewed commit. Discuss assumptions, suitability,
+   algorithmic limitations, and tradeoffs, not cleanliness, naming, formatting,
+   API trivia, capacity tuning, or other implementation nitpicks. Do not
+   manufacture flaws or human-code performance claims.
+3. **AI Solution**: use this exact heading. Describe the AI implementation,
+   link reviewed source, and show measured BenchmarkDotNet results with a
+   concise environment description, interpretation, and relevant limitations.
+   Link the full report for detailed reproduction and validation evidence.
+
+Do not include expected answers or personal result values in article prose,
+tables, captions, or commands. Verification remains in the solution workflow.
+Use factual technical prose: no feelings, rhetorical hooks ("the interesting
+choice", "tempting"), generic praise, filler, or process-log padding.
+
 ## Commands
 
 - `bundle install`

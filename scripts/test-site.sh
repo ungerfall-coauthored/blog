@@ -17,7 +17,11 @@ grep -q 'href="/2026/12/03/welcome.html"' _site/index.html
 grep -q 'Welcome to the worklog' _site/2026/12/03/welcome.html
 grep -q 'href="/2026/12/03/advent-of-code-2026-day-01.html"' _site/index.html
 grep -q 'id="humanslop"' _site/2026/12/03/advent-of-code-2026-day-01.html
-grep -q 'id="your-solution"' _site/2026/12/03/advent-of-code-2026-day-01.html
+grep -q 'id="ai-solution"' _site/2026/12/03/advent-of-code-2026-day-01.html
+if grep -Eq '136963232|482478000|--expect|id="your-solution"' _site/2026/12/03/advent-of-code-2026-day-01.html; then
+  echo "The Day 1 article contains personal answers or the obsolete solution heading." >&2
+  exit 1
+fi
 grep -q 'subscribe <a href="/feed.xml">via RSS</a>' _site/index.html
 grep -q 'mailto:ungerfall+coauthored@gmail.com' _site/index.html
 test "$(grep -o 'mailto:' _site/index.html | wc -l)" -eq 1
