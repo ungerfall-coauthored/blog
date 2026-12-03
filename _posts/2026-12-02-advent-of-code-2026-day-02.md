@@ -53,9 +53,9 @@ The lookup variant had a slightly lower measured Part 1 mean, while both
 variants have the same asymptotic complexity; the cyclic-mask variant had the
 lower measured Part 2 mean. These results are specific to the reported input
 and environment. See the [reviewed AI solver
-source](https://github.com/ungerfall-coauthored/adventofcode/blob/ae6dea0f238fa329993dcd6d5348a166dcb48abc/2026/coauthored/Day02/Solver/RobotSolver.cs)
+source](https://github.com/ungerfall-coauthored/adventofcode/blob/4fea15b1a351dcd25c62765a10b3d8d2ec1999b3/2026/coauthored/Day02/Solver/RobotSolver.cs)
 and [full benchmark
-report](https://github.com/ungerfall-coauthored/adventofcode/blob/ae6dea0f238fa329993dcd6d5348a166dcb48abc/2026/coauthored/Day02/BENCHMARKS.md)
+report](https://github.com/ungerfall-coauthored/adventofcode/blob/4fea15b1a351dcd25c62765a10b3d8d2ec1999b3/2026/coauthored/Day02/BENCHMARKS.md)
 for the environment and reproduction details.
 
 <details markdown="1">

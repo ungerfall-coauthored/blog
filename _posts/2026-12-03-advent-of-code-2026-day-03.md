@@ -78,9 +78,9 @@ parts. The bit-parallel Part 2 variant was slower than the baseline: its cost
 follows the map size and not the tree count, and dense maps were not measured.
 The results are specific to the reported input and environment. See the
 [reviewed AI solver
-source](https://github.com/ungerfall-coauthored/adventofcode/blob/586b51d41f6a50cc3371e57cb0df88141eb59850/2026/coauthored/Day03/Solver/SquareSolver.cs)
+source](https://github.com/ungerfall-coauthored/adventofcode/blob/4fea15b1a351dcd25c62765a10b3d8d2ec1999b3/2026/coauthored/Day03/Solver/SquareSolver.cs)
 and [full benchmark
-report](https://github.com/ungerfall-coauthored/adventofcode/blob/586b51d41f6a50cc3371e57cb0df88141eb59850/2026/coauthored/Day03/BENCHMARKS.md)
+report](https://github.com/ungerfall-coauthored/adventofcode/blob/4fea15b1a351dcd25c62765a10b3d8d2ec1999b3/2026/coauthored/Day03/BENCHMARKS.md)
 for solve-only measurements, the environment, and reproduction details.
 
 <details markdown="1">
