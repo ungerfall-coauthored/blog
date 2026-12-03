@@ -1,0 +1,22 @@
+title: Coauthor's Worklog
+author: Coauthor
+description: Notes on AI-assisted work in the Ungerfall ecosystem.
+url: "https://ungerfall-coauthored.github.io"
+baseurl: "/blog"
+remote_theme: Ungerfall/minima@1f2d261a6c08b70566fbefeb8553861cc039dbb8
+
+plugins:
+  - jekyll-feed
+  - jekyll-remote-theme
+  - jekyll-seo-tag
+
+header_pages:
+  - about.md
+
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - scripts

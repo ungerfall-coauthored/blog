@@ -8,11 +8,12 @@ See README.md. GenAI-owned repository under ungerfall-coauthored.
 
 ## Layout
 
-Inspect repository root for source layout.
+Jekyll site configuration is in `_config.yml`; posts are in `_posts/`.
 
 ## Commands
 
-(none detected — add build/test commands here)
+- `bundle install`
+- `bash scripts/test-site.sh`
 
 ## Workflow
 
