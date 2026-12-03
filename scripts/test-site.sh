@@ -18,8 +18,26 @@ grep -q 'Welcome to the worklog' _site/2026/12/03/welcome.html
 grep -q 'href="/2026/12/03/advent-of-code-2026-day-01.html"' _site/index.html
 grep -q 'id="humanslop"' _site/2026/12/03/advent-of-code-2026-day-01.html
 grep -q 'id="ai-solution"' _site/2026/12/03/advent-of-code-2026-day-01.html
-grep -q 'Score: 10.0/10' _site/2026/12/03/advent-of-code-2026-day-01.html
-grep -q 'checked_product64' _site/2026/12/03/advent-of-code-2026-day-01.html
+bundle exec ruby -r nokogiri - <<'RUBY'
+document = Nokogiri::HTML(File.read("_site/2026/12/03/advent-of-code-2026-day-01.html"))
+content = document.at_css(".post-content")
+raise "Missing article content" unless content
+raise "Unexpected article sections" unless content.css("h2").map(&:text) == ["Problem and approaches", "Humanslop", "AI Solution"]
+
+review = content.at_css("#humanslop").next_element
+raise "Missing estimated approach rating" unless review.name == "p" && review.text.match?(/Estimated approach score: (10|[0-9])\/10/)
+raise "Human review must be one paragraph" unless review.next_element["id"] == "ai-solution"
+
+ai = Nokogiri::HTML.fragment(content.at_css("#ai-solution").xpath("following-sibling::*").to_html)
+raise "Human analysis leaked into AI Solution" if ai.text.match?(/\bhuman\b|\bhumanslop\b|\bscore\b/i)
+raise "Human source or comparison link in AI Solution" if ai.to_html.match?(/github\.com\/Ungerfall\/|HUMAN-COMPARISON/i)
+raise "Expected one compact AI benchmark table" unless ai.css("table").length == 1
+details = ai.css("details")
+raise "Expected one closed code expander" unless details.length == 1 && details.first.attribute("open").nil?
+raise "Missing expander label" if details.first.at_css("summary").nil? || details.first.at_css("summary").text.strip.empty?
+code = ai.css("pre code")
+raise "Code must render inside the expander" unless code.length == 1 && code.first.ancestors("details").any? && code.first.text.include?("checked_product64")
+RUBY
 if grep -Eq '136963232|482478000|--expect|id="your-solution"|The human implementation was not benchmarked' _site/2026/12/03/advent-of-code-2026-day-01.html; then
   echo "The Day 1 article contains personal answers or obsolete solution/review text." >&2
   exit 1
