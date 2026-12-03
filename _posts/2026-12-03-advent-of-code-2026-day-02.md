@@ -47,10 +47,13 @@ tie; duplicate instructions are tracked by counts.
 | Part 2 greedy scan | 11.852 us | 0.2361 us | 0.5182 us | 1.00 | 0 B |
 | Part 2 cyclic mask | 8.127 us | 0.1056 us | 0.0936 us | 0.69 (+/- 0.03) | 0 B |
 
-The Part 1 confidence intervals overlap, so the small difference is unclear;
-the cyclic-mask variant had the lower measured Part 2 mean. See the [reviewed
-AI solver source](https://github.com/ungerfall-coauthored/adventofcode/blob/ae6dea0f238fa329993dcd6d5348a166dcb48abc/2026/coauthored/Day02/Solver/RobotSolver.cs)
-and [full benchmark report](https://github.com/ungerfall-coauthored/adventofcode/blob/ae6dea0f238fa329993dcd6d5348a166dcb48abc/2026/coauthored/Day02/BENCHMARKS.md)
+The lookup variant had a slightly lower measured Part 1 mean, while both
+variants have the same asymptotic complexity; the cyclic-mask variant had the
+lower measured Part 2 mean. These results are specific to the reported input
+and environment. See the [reviewed AI solver
+source](https://github.com/ungerfall-coauthored/adventofcode/blob/ae6dea0f238fa329993dcd6d5348a166dcb48abc/2026/coauthored/Day02/Solver/RobotSolver.cs)
+and [full benchmark
+report](https://github.com/ungerfall-coauthored/adventofcode/blob/ae6dea0f238fa329993dcd6d5348a166dcb48abc/2026/coauthored/Day02/BENCHMARKS.md)
 for the environment and reproduction details.
 
 <details markdown="1">
