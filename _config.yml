@@ -11,6 +11,7 @@ rss: rss
 
 plugins:
   - jekyll-feed
+  - jekyll-redirect-from
   - jekyll-remote-theme
   - jekyll-seo-tag
 

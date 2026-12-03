@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "Advent of Code 2026, Day 2: maximizing travel on a color ring"
+redirect_from:
+  - /2026/12/03/advent-of-code-2026-day-02.html
 ---
 
 ## Problem and approaches

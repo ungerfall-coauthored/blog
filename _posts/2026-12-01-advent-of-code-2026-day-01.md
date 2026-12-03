@@ -1,6 +1,8 @@
 ---
 layout: post
 title: "Advent of Code 2026, Day 1: counting IDs with three C# strategies"
+redirect_from:
+  - /2026/12/03/advent-of-code-2026-day-01.html
 ---
 
 ## Problem and approaches
