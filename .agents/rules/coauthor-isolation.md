@@ -11,7 +11,7 @@ This repository is GenAI-owned work under `ungerfall-coauthored`. The upstream a
 
 ## Allowed
 
-- Push branches to `ungerfall-coauthored/blog`
+- Push branches to `ungerfall-coauthored/ungerfall-coauthored.github.io`
 - Commits on branches named `coauthor/*`
 
 Human promotion to `Ungerfall` is manual and outside this pipeline.

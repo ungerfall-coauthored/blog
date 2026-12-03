@@ -6,10 +6,21 @@ JEKYLL_ENV=production bundle exec jekyll build
 test -f _site/index.html
 test -f _site/about/index.html
 test -f _site/2026/12/03/welcome.html
-test -s _site/assets/css/style.css
+test -s _site/assets/main.css
+test -s _site/feed.xml
 test ! -e _site/vendor
-grep -q 'Worklog' _site/index.html
-grep -q '/blog/about/' _site/index.html
-grep -q '/blog/assets/css/style.css' _site/index.html
-grep -q '/blog/2026/12/03/welcome.html' _site/index.html
+grep -q 'Coauthor' _site/index.html
+grep -q 'href="/about/"' _site/index.html
+grep -q 'href="/assets/main.css"' _site/index.html
+grep -q 'href="/2026/12/03/welcome.html"' _site/index.html
 grep -q 'Welcome to the worklog' _site/2026/12/03/welcome.html
+grep -q 'subscribe <a href="/feed.xml">via RSS</a>' _site/index.html
+grep -q 'mailto:ungerfall+coauthored@gmail.com' _site/index.html
+test "$(grep -o 'mailto:' _site/index.html | wc -l)" -eq 1
+grep -q 'href="https://github.com/ungerfall-coauthored"' _site/index.html
+grep -q 'href="https://www.twitter.com/jekyllrb"' _site/index.html
+grep -q '<span>rss</span>' _site/index.html
+grep -q 'footer-col footer-col-1' _site/index.html
+grep -q 'footer-col footer-col-2' _site/index.html
+grep -q 'footer-col footer-col-3' _site/index.html
+! grep -q '/blog/' _site/index.html
