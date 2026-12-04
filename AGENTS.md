@@ -10,6 +10,12 @@ See README.md. GenAI-owned repository under ungerfall-coauthored.
 
 Jekyll site configuration is in `_config.yml`; posts are in `_posts/`.
 
+Name Advent of Code posts `_posts/YYYY-12-DD-advent-of-code-YYYY-day-DD.md`,
+dated on the puzzle's release day (Day DD is December DD), not the day the
+article was written. Jekyll skips posts dated after the current UTC date, so
+never date a post in the future. Link to AI source and reports at commits of
+`ungerfall-coauthored/adventofcode`.
+
 ## Advent of Code articles
 
 Use exactly three main sections:

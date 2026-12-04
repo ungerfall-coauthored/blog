@@ -29,7 +29,7 @@ approach estimate, not a timing score.
 
 ## AI Solution
 
-The [C# 14 implementation](https://github.com/ungerfall-coauthored/adventofcode/blob/71ebc21fa52b10bec985b003d807f96a1e16d8ba/2026/coauthored/Day01/Solver/FrequencySolver.cs)
+The [C# 14 implementation](https://github.com/ungerfall-coauthored/adventofcode/blob/4fea15b1a351dcd25c62765a10b3d8d2ec1999b3/2026/coauthored/Day01/Solver/FrequencySolver.cs)
 counts IDs in a dictionary, scans distinct entries while retaining three
 candidates, then multiplies their IDs. Ties use first appearance; products
 use checked `Int64` arithmetic.
@@ -157,4 +157,4 @@ public static class FrequencySolver
 Dictionary/top-three had the lowest AI means; the histogram avoided managed
 allocation but took longer. BenchmarkDotNet 0.15.8 on .NET 10 measured
 parsing and solving, excluding I/O. Shared WSL2 noise limits timing precision.
-[Full statistics, environment, and reproduction commands](https://github.com/ungerfall-coauthored/adventofcode/blob/71ebc21fa52b10bec985b003d807f96a1e16d8ba/2026/coauthored/Day01/BENCHMARKS.md).
+[Full statistics, environment, and reproduction commands](https://github.com/ungerfall-coauthored/adventofcode/blob/4fea15b1a351dcd25c62765a10b3d8d2ec1999b3/2026/coauthored/Day01/BENCHMARKS.md).
