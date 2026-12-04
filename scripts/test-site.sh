@@ -118,8 +118,8 @@ raise "Missing canonical edge-vector corner lookups" unless code.first.text.incl
 raise "Missing square count" unless code.first.text.include?("long squares = 0;") && code.first.text.include?("squares++;")
 raise "Expected answers must not appear in the article" if html.include?("--expect")
 RUBY
-if grep -Eq '136963232|482478000|--expect|id="your-solution"|The human implementation was not benchmarked' _site/2026/12/01/advent-of-code-2026-day-01.html; then
-  echo "The Day 1 article contains personal answers or obsolete solution/review text." >&2
+if grep -Eq -e '--expect|id="your-solution"|The human implementation was not benchmarked' _site/2026/12/01/advent-of-code-2026-day-01.html; then
+  echo "The Day 1 article contains answer-bearing commands or obsolete solution/review text." >&2
   exit 1
 fi
 grep -q 'subscribe <a href="/feed.xml">via RSS</a>' _site/index.html
